@@ -1,0 +1,9 @@
+<main class="dashboard-layout text-white flex flex-col justify-center items-center p-4">
+  <h1 class="dashboard-title text-2xl font-black tracking-widest text-zinc-600 uppercase mb-8">
+    iRacing Telemetry Dashboard
+  </h1>
+
+  <div class="cockpit-grid w-full max-w-6xl">
+    <app-shift-lights [rpm]="telemetry()?.car?.rpm ?? 0" [gear]="telemetry()?.car?.gear ?? 1" />
+  </div>
+</main>

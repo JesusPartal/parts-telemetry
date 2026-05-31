@@ -1,0 +1,22 @@
+<div class="p-6 bg-zinc-900 rounded-xl border border-zinc-800 max-w-md mx-auto text-center telemetry-card">
+    <h3 class="text-zinc-400 text-sm font-bold uppercase tracking-wider mb-3">RPM Monitor</h3>
+
+    <div class="w-full bg-zinc-800 h-6 rounded-full overflow-hidden mb-4 p-1 rpm-bar-container">
+        <div class="h-full rounded-full transition-all duration-75 rpm-progress" [ngClass]="{
+        'bg-green-500': rpmPercentage() < 70,
+        'bg-yellow-500': rpmPercentage() >= 70 && rpmPercentage() < 85,
+        'bg-red-600 animate-pulse': rpmPercentage() >= 85
+      }" [style.width.%]="rpmPercentage()">
+        </div>
+    </div>
+
+    <div class="flex justify-between items-center px-2 telemetry-data">
+        <span class="text-4xl font-black text-white tracking-tight rpm-text">
+            {{ rpm() }} <span class="text-xs text-zinc-500">RPM</span>
+        </span>
+        <span class="text-5xl font-black px-4 py-1 rounded bg-zinc-800 border border-zinc-700 gear-indicator"
+            [class.text-red-500]="rpmPercentage() >= 85">
+            {{ gear() }}
+        </span>
+    </div>
+</div>
